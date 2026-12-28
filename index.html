@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO Tag Builder ID — JMX Group</title><meta name="description" content="Pembangun paket SEO YouTube Bahasa Indonesia: judul, deskripsi, dan tag branding dengan penghitung karakter sesuai batas YouTube."><style>
+:root{--bg:#0b0714;--card:#17102a;--line:#2c2050;--txt:#f4f0ff;--mut:#b7a8d9;--acc:#8b5cf6;--acc2:#22d3ee;--gold:#fbbf24}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#3b1470,transparent),var(--bg);color:var(--txt);min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:28px 18px 48px}h1{font-size:clamp(26px,5vw,42px);margin:6px 0}.sub{color:var(--mut);line-height:1.6}
+.badge{display:inline-block;padding:4px 12px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;font-size:12px;letter-spacing:.12em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f0a1f;color:var(--txt);font-size:15px}
+input[type=color]{height:52px;padding:4px}input[type=range]{padding:0}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+button{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:0;padding:13px 20px;border-radius:12px;font-weight:700;cursor:pointer;font-size:15px}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}button:active{transform:scale(.98)}
+.out{background:#0f0a1f;border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,monospace;font-size:13px;line-height:1.6}
+.item{display:flex;gap:10px;align-items:flex-start;background:#0f0a1f;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.item p{flex:1;margin:0;line-height:1.55}.item button{padding:8px 12px;font-size:13px}
+footer{color:var(--mut);font-size:12px;text-align:center;margin-top:34px;line-height:1.7}.ok{color:#34d399}.warn{color:var(--gold)}.bad{color:#f87171}
+</style></head>
+<body><div class="wrap"><span class="badge">JMX GROUP · OPEN SOURCE</span><h1>SEO Tag Builder ID</h1><p class="sub">Pembangun paket SEO YouTube Bahasa Indonesia: judul, deskripsi, dan tag branding dengan penghitung karakter sesuai batas YouTube.</p>
+<div class="card"><label>Topik video</label><input id="topic" value="asal mula uang kertas">
+<label>Nama channel (untuk tag branding)</label><input id="chan" value="Ternyata Awalnya">
+<label>Tag topik (pisahkan koma)</label><textarea id="tags" rows="2">sejarah uang, uang kertas, asal usul uang</textarea>
+<p><button id="gen">Buat Paket SEO</button> <span id="msg" class="ok"></span></p>
+<label>Judul (maks 100 karakter) — <span id="tcount"></span></label><div class="out" id="title"></div>
+<label>Deskripsi (maks 5.000 karakter) — <span id="dcount"></span></label><div class="out" id="desc"></div>
+<label>Tag (maks 500 karakter) — <span id="gcount"></span></label><div class="out" id="tagout"></div>
+<p><button class="ghost" data-copy="title">Salin Judul</button> <button class="ghost" data-copy="desc">Salin Deskripsi</button>
+<button class="ghost" data-copy="tagout">Salin Tag</button></p></div>
+<footer>JMX Group · Open source (MIT) · Bekerja offline, tanpa server, data tidak dikirim ke mana pun.<br>
+Created using generative AI tools · People and Property are fictional</footer></div>
+<script>
+const $=id=>document.getElementById(id);
+const cap=s=>s.replace(/\b\w/g,c=>c.toUpperCase());
+function gen(){const t=$('topic').value.trim()||'topik video',ch=$('chan').value.trim();
+ const title=`${cap(t)} — Ternyata Awalnya Bukan Begitu! | ${ch}`.slice(0,100);
+ const desc=`${cap(t)} ternyata punya cerita yang tidak banyak orang tahu. Di video ini kita bongkar asal-usulnya dari awal sampai jadi seperti sekarang.\n\nTonton sampai habis dan tulis pendapatmu di komentar!\n\n#${ch.replace(/\s+/g,'')} #Shorts #FaktaUnik\n\nCreated using generative AI tools\nPeople and Property are fictional`;
+ const brand=[ch.toLowerCase(),ch.replace(/\s+/g,'').toLowerCase(),'asal mula','kenapa bisa','fakta unik','animasi edukasi','cerita asal usul','shorts indonesia'];
+ const topicTags=$('tags').value.split(',').map(s=>s.trim()).filter(Boolean);
+ let tags=[...new Set([...topicTags,...brand])].join(', ');
+ while(tags.length>480)tags=tags.slice(0,tags.lastIndexOf(','));
+ $('title').textContent=title;$('desc').textContent=desc;$('tagout').textContent=tags;
+ $('tcount').textContent=title.length+'/100';$('dcount').textContent=desc.length+'/5000';$('gcount').textContent=tags.length+'/500';}
+$('gen').onclick=gen;
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText($(b.dataset.copy).textContent);$('msg').textContent='Tersalin!';});
+gen();
+</script></body></html>
